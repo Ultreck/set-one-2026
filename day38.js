@@ -386,7 +386,6 @@ console.log("All Numbers:", allNumbers);
 const [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p] = allNumbers;
 console.log(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
 
-
 // 2. Spread operator with objects
 const person = {
   firstName: "Emmanuel",
@@ -439,10 +438,10 @@ const shape = {
   width: 10,
   height: 20,
   area: function () {
-    const area = this.width * this.height; // Local scope 
+    const area = this.width * this.height; // Local scope
     return area;
-  }
-}
+  },
+};
 
 console.log(shape.area()); // Output: 200
 
@@ -452,16 +451,91 @@ const shape2 = {
   area: function () {
     const area = pi * this.radius ** 2; // Local scope
     return area;
-  }
+  },
 };
+
 console.log(shape2.area()); // Output: 78.53975
-
-const Hope = {
+// const radius = 5; // Global scope
+const shape3 = {
   name: "circle",
-  area: function () {
-    const area = pi * radius ** 2;
+  // radius: 5,
+  area: function (r) {
+    console.log(r ** 2 * pi);
+
+    const area = pi * r ** 2;
     return area;
+  },
+};
+console.log(shape3.area(20)); // Output: 78.53975
+
+// 2. Closure
+// A closure is a function that has access to its own scope, the outer function's scope, and the global scope.
+// There are two types of closure: lexical closure and dynamic closure.
+// Lexical closure is a function that has access to its own scope, the outer function's scope, and the global scope.
+// Dynamic closure is a function that has access to its own scope, the outer function's scope, and the global scope.
+
+const species = "Human"; // Global scope
+function outer() {
+  const name = "Emmanuel"; // outer function's scope
+  function inner() {
+    const age = 20; // Its own scope
+    console.log(
+      `Hello, my name is ${name}, I am ${age} years old and I belong to ${species} species.`,
+    ); // Accessing outer function's scope
+  }
+  return inner;
+}
+const myInnerFunction = outer();
+myInnerFunction(); // Output: Hello, my name is Emmanuel
+
+// practical 
+let count = 0; // Global scope
+function increment() {
+  count++; // Accessing global scope
+  console.log(`Count: ${count}`);
+}
+increment();
+increment();
+increment();
+increment();
+increment();
+increment();
+increment();
+
+// 9th of November, 2026
+// Example 2 for closure  
+function makeCounter() {
+  let count = 0;
+  return {
+    increment(){
+      count += 1;//alternatively we can also use count++
+      return count;
+    },
+    decrement(){
+      count -= 1; // alternatively we can also use count--
+      return count;
+    },
+    reset(){
+      count = 0;
+      return count;
+    },
+    getValue(){
+      return count;
+    }
   }
 };
-console.log(shape3.area()); // Output: 78.53975
 
+const counter1 = makeCounter();
+console.log(counter1.increment());
+console.log(counter1.increment());
+console.log(counter1.increment());
+console.log(counter1.increment());
+console.log(counter1.increment());
+console.log(counter1.decrement());
+console.log(counter1.decrement());
+console.log(counter1.getValue());
+console.log(counter1.reset());
+
+const counter2 = makeCounter();
+console.log(counter2.increment());
+console.log(counter2.increment());
