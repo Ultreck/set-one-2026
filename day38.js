@@ -488,7 +488,7 @@ function outer() {
 const myInnerFunction = outer();
 myInnerFunction(); // Output: Hello, my name is Emmanuel
 
-// practical 
+// practical
 let count = 0; // Global scope
 function increment() {
   count++; // Accessing global scope
@@ -503,27 +503,27 @@ increment();
 increment();
 
 // 9th of November, 2026
-// Example 2 for closure  
+// Example 2 for closure
 function makeCounter() {
   let count = 0;
   return {
-    increment(){
-      count += 1;//alternatively we can also use count++
+    increment() {
+      count += 1; //alternatively we can also use count++
       return count;
     },
-    decrement(){
+    decrement() {
       count -= 1; // alternatively we can also use count--
       return count;
     },
-    reset(){
+    reset() {
       count = 0;
       return count;
     },
-    getValue(){
+    getValue() {
       return count;
-    }
-  }
-};
+    },
+  };
+}
 
 const counter1 = makeCounter();
 console.log(counter1.increment());
@@ -539,3 +539,162 @@ console.log(counter1.reset());
 const counter2 = makeCounter();
 console.log(counter2.increment());
 console.log(counter2.increment());
+
+//DOM Manipulation(Document Object Model Manipulation)
+// 11th of November 2026
+const html = {
+  body: {
+    p: "Paragraph",
+    h1: "Heading 1",
+    h2: "Heading 2",
+    h3: "Heading 3",
+    h4: "Heading 4",
+    h5: "Heading 5",
+    h6: "Heading 6",
+    ul: [{ li: "List item 1" }, { li: "List item 2" }, { li: "List item 3" }],
+  },
+  head: {
+    title: "Title",
+    meta: "Meta",
+    link: "Link",
+    script: "Script",
+    style: "Style",
+  },
+  div: {
+    id: "Div",
+    class: "Class",
+    style: "Style",
+    innerHTML: "Inner HTML",
+    innerText: "Inner Text",
+  },
+};
+console.log(html.body.p);
+//Practical
+document.querySelector('.btn').addEventListener('click', () => {
+ document.querySelector('h1').innerText = 'This is the new headings!';
+ document.querySelector('p').innerText = 'This is the new paragraph.';
+ document.querySelector('div').innerText = 'This is the new div.';
+});
+
+// 13th of November 2026
+// 1. querySelector
+document.querySelector('main').innerText = "This is the main element"; // selector is getting HTML element "main"
+document.querySelector('.container').innerText = "This is the sub-div"; // selector is getting the element class '.'
+document.querySelector('#child').innerText = "This is the list child"; // selector is getging the element id '#'
+document.querySelectorAll('.list').innerText = "This is the group of lists";
+
+// 2. getElementById
+document.querySelector('.btn2').addEventListener('click', () => {
+  document.getElementById('parent').innerText = "The parent contents";
+
+});
+
+
+// 14th of November 2026
+// 3. getElementsByClassName
+document.querySelector('.btn3').addEventListener('click', () => {
+  document.getElementsByClassName('list')[0].innerText = "This is the first list";
+  document.getElementsByClassName('list')[1].innerText = "This is the second list";
+  document.getElementsByClassName('list')[2].innerText = "This is the third list";
+  document.getElementsByClassName('list')[3].innerText = "This is the fourth list";
+  document.getElementsByClassName('list')[4].innerText = "This is the fifth list";
+});
+
+// .innerText, .innerHTML, .textContent, and .value
+// 1. .innerText = This is used to get or set the text content of an element, it will not return the hidden text content of an element
+// 2. .innerHTML = This is used to get or set the HTML content of an element, it will return the hidden text content of an element
+// 3. .textContent = This is used to get or set the text content of an element, it will return the hidden text content of an element
+// 4. .value = This is used to get or set the value of an input element
+
+ // 17th of November 2026
+//  1. .innerHTML
+const usersData = [
+  { id: 1, name: "John Doe", age: 25, email: "john.doe@example.com", gender: "Male" },
+  { id: 2, name: "Jane Smith", age: 30, email: "jane.smith@example.com", gender: "Female" },
+  { id: 3, name: "Bob Johnson", age: 35, email: "bob.johnson@example.com", gender: "Male" },
+  { id: 4, name: "JJ Thompson", age: 35, email: "jj.thompson@example.com", gender: "Male" },
+  { id: 5, name: "Alice Brown", age: 28, email: "alice.brown@example.com", gender: "Female" },
+  { id: 6, name: "Mary Jane", age: 28, email: "mary.jane@example.com", gender: "Female" }
+];
+document.querySelector('.btn4').addEventListener('click', () => {
+  document.querySelector('.main-div').innerHTML = "<h1>This is the new heading</h1><p>This is the new paragraph</p>";
+  document.querySelector('.sub-div').innerHTML = `
+   <table class="tb" border="1">
+          <thead class="th">
+            <th class="t">
+              <tr class="r">
+                <td class="d">S/N</td>
+                <td class="d">Name</td>
+                <td class="d">Age</td>
+                <td class="d">Email</td>
+                <td class="d">Gender</td>
+              </tr>
+            </th>
+          </thead>
+          <tbody class="td">
+          ${usersData.map((user, index) =>
+          ` <tr class="rr">
+              <td class="dd">${index + 1}</td>
+              <td class="dd">${user.name}</td>
+              <td class="dd">${user.age}</td>
+              <td class="dd">${user.email}</td>
+              <td class="dd">${user.gender}</td>
+            </tr>`
+          )}
+          </tbody>
+        </table>
+  `;
+
+  document.querySelector('.sub-div').style.backgroundColor = "red";
+  document.querySelector('.sub-div').style.display = "flex";
+  document.querySelector('.sub-div').style.justifyContent = "center";
+  document.querySelector('.sub-div').style.color = "white";
+});
+
+// 19th of November 2026
+// .value
+const form = []
+let individualForm = {};
+document.querySelector('.btn5').addEventListener('click', (e) => {
+  e.preventDefault(); // Prevent the default form submission
+
+  const formName = document.querySelector('.name').value;
+  const formEmail = document.querySelector('.email').value;
+  const formAge = document.querySelector('.age').value;
+  individualForm = {
+    name: formName,
+    email: formEmail,
+    age: formAge
+  };
+  form.push(individualForm);
+  console.log(formName, formEmail, formAge);
+  document.querySelector('.name').value = "";
+  document.querySelector('.email').value = "";
+  document.querySelector('.age').value = ""; 
+  console.log(form);
+});
+
+//23rd Nov 2026
+// 1. .style
+// 2. .classList
+
+const onBtn = document.querySelector('#btnOn');
+const offBtn = document.querySelector('#btnOff');
+const onImg = document.querySelector('#on');
+const offImg = document.querySelector('#off');
+
+onBtn.addEventListener('click', () => {
+  onImg.classList.remove('hidden');
+  offImg.classList.add('hidden');
+  onBtn.classList.add('hidden');
+  offBtn.classList.remove('hidden');
+});
+offBtn.addEventListener('click', () => {
+  onImg.classList.add('hidden');
+  offImg.classList.remove('hidden');
+  onBtn.classList.remove('hidden');
+  offBtn.classList.add('hidden');
+});
+// if (onImg.classList.contains('hidden')){
+
+// }

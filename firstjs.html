@@ -1,14 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <script src="day38.js"></script>
-</head>
-<body>
+    <style>
+      .hidden {
+        display: none;
+        justify-content: center;
+        align-items: center;
+      }
+      .container img {
+        width: 100px;
+        height: 100px;
+      }
+    </style>
+  </head>
+  <body>
     Hello World
-    <script>
+    <button
+      style="
+        background-color: blue;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font: bolder;
+      "
+      class="btn"
+    >
+      Click me
+    </button>
+    <h1>This is the default Headings</h1>
+    <h1 id="child">This is the default Headings</h1>
+    <p class="text">This is the default paragraph</p>
+    <div class="container">Also this is the default div</div>
+    <button
+      style="
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font: bolder;
+      "
+      class="btn2"
+    >
+      Click me too
+    </button>
+    <h1 id="parent">Hellow, world!</h1>
+
+    <button
+      style="
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font: bolder;
+      "
+      class="btn3"
+    >
+      Click me too
+    </button>
+    <ul class="main-">
+      <li class="list"></li>
+      <li class="list"></li>
+      <li class="list"></li>
+      <li class="list"></li>
+      <li class="list"></li>
+    </ul>
+
+    <main class=""></main>
+
+    <button
+      style="
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font: bolder;
+      "
+      class="btn4"
+    >
+      Click me to check
+    </button>
+    <div class="main-div">This is the old contents</div>
+    <div class="sub-div"></div>
+
+    <!-- 19th of Nov 2026 -->
+    <form action="" class="form">
+      <h2 class="text">Please enter your details</h2>
+      <input
+        type="text"
+        placeholder="Enter your name"
+        class="name"
+        name="name"
+        value=""
+      />
+      <input
+        type="email"
+        placeholder="Enter your email"
+        class="email"
+        name="email"
+        value=""
+      />
+      <input
+        type="text"
+        placeholder="Enter your age"
+        class="age"
+        name="age"
+        value=""
+      />
+      <button class="btn5">Submit</button>
+    </form>
+
+    <!-- 23rd Nov 2026 -->
+    <h2 class="text">Please enter your details</h2>
+    <div class="">
+      <img id="on" class="" src="/light-bulb-on.png" alt="Image" />
+      <img id="off" class="hidden" src="/bulb-light-off.png" alt="Image" />
+    </div>
+    <p class="text">
+      <button
+        style="
+          background-color: blue;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 10px;
+          font: bolder;
+        "
+        class=" hidden"
+        id="btnOn"
+      >
+        On
+      </button>
+      <button
+        style="
+          background-color: red;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 10px;
+          font: bolder;
+        "
+        class=" "
+        id="btnOff"
+      >
+        Off
+      </button>
+    </p>
+    <!-- <script>
         // console.log("Hello world!")
         // console.log("My name is Emmanuel")
         // console.log("I'm 23 years old")
@@ -90,6 +234,7 @@
 
 
 
-    </script>
-</body>
+    </script> -->
+    <script src="day38.js"></script>
+  </body>
 </html>
